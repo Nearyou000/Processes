@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 
 class Processes
@@ -96,12 +96,18 @@ class Processes
         }
 
         Console.WriteLine("Запущено 3 процесса, через 5 секунд они будут закрыты");
+
+        foreach(Process p in processes)
+        {
+            Console.WriteLine($"PiD {p.ProcessName}: {p.Id}");
+        }
+        
         Thread.Sleep(5000);
 
         foreach (Process p in processes)
         {
             p.Kill();
-            Console.WriteLine($"Процесс {p.ProcessName} (ID: {p.Id}) закрыт");
+            Console.WriteLine($"Процесс {p.ProcessName} закрыт");
             p.Dispose();
         }
     }
